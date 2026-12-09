@@ -1,0 +1,6 @@
+timestamp,user_id,source_ip,outcome
+2026-03-01 09:00:00,aarav,10.0.0.5,success
+not-a-date,priya,10.0.0.6,success
+2026-03-01 09:05:00,rohan,10.0.0.7,maybe
+2026-03-01 09:06:00,,10.0.0.7,success
+2026-03-01 09:07:00,vikram,10.0.0.8,failure
