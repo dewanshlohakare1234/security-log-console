@@ -1,6 +1,4 @@
-# tests/test_detector.py
 # Automated checks that each detection rule fires on the sample data.
-
 import sys
 import os
 
@@ -14,6 +12,7 @@ from detector import (
 )
 
 SAMPLE = os.path.join(os.path.dirname(__file__), "..", "data", "sample_logs.csv")
+INVALID = os.path.join(os.path.dirname(__file__), "..", "data", "invalid_logs.csv")
 
 
 def get_clean_logs():
@@ -45,3 +44,9 @@ def test_normal_users_produce_no_alerts():
     assert repeated_failed_logins(normal) == []
     assert spray_detection(normal) == []
     assert success_after_failures(normal) == []
+
+
+def test_invalid_logs_are_rejected():
+    clean, rejected = load_logs(INVALID)
+    assert len(clean) == 2
+    assert len(rejected) == 3
