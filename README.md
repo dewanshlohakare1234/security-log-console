@@ -1,5 +1,7 @@
 # Security Log Monitoring Console
 
+**Demo video:** https://drive.google.com/file/d/1DX6fVhUPEgC_CUgUOH-EoLZy1KWqxXC4/view?usp=sharing
+
 ## Overview
 This is a small local tool that reads application authentication logs and highlights suspicious activity, so an administrator can tell ordinary login failures apart from patterns that need investigation. It accepts CSV log files, applies three detection rules, and shows the alerts in a Streamlit web console. All sample data is synthetic.
 
