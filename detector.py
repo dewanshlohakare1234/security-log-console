@@ -65,3 +65,31 @@ def spray_detection(df):
                 break
 
     return alerts
+
+def success_after_failures(df):
+    """Rule 3: a successful login follows SUCCESS_AFTER_FAILURES_MIN or more failures by the same user within the window."""
+    alerts = []
+    window = pd.Timedelta(minutes=SUCCESS_AFTER_FAILURES_WINDOW_MINUTES)
+
+    for user, group in df.groupby("user_id"):
+        group = group.sort_values("timestamp")
+
+        for _, row in group[group["outcome"] == "success"].iterrows():
+            success_time = row["timestamp"]
+            window_start = success_time - window
+            prior_failures = group[
+                (group["outcome"] == "failure")
+                & (group["timestamp"] >= window_start)
+                & (group["timestamp"] < success_time)
+            ]
+            if len(prior_failures) >= SUCCESS_AFTER_FAILURES_MIN:
+                alerts.append({
+                    "time": success_time,
+                    "rule": "Success after failures",
+                    "user_id": user,
+                    "source_ip": row["source_ip"],
+                    "count": len(prior_failures),
+                    "evidence": prior_failures,
+                })
+
+    return alerts
