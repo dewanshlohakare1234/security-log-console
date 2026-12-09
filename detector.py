@@ -39,3 +39,29 @@ def repeated_failed_logins(df):
                 break
 
     return alerts
+
+def spray_detection(df):
+    """Rule 2: one source IP fails against SPRAY_ACCOUNT_THRESHOLD or more different accounts within the window."""
+    alerts = []
+    failures = failures_only(df)
+    window = pd.Timedelta(minutes=SPRAY_WINDOW_MINUTES)
+
+    for ip, group in failures.groupby("source_ip"):
+        times = group["timestamp"].sort_values().tolist()
+
+        for start in times:
+            end = start + window
+            in_window = group[(group["timestamp"] >= start) & (group["timestamp"] <= end)]
+            distinct_users = in_window["user_id"].nunique()
+            if distinct_users >= SPRAY_ACCOUNT_THRESHOLD:
+                alerts.append({
+                    "time": start,
+                    "rule": "Spraying (multi-account single source)",
+                    "user_id": ", ".join(sorted(in_window["user_id"].unique())),
+                    "source_ip": ip,
+                    "count": distinct_users,
+                    "evidence": in_window,
+                })
+                break
+
+    return alerts
