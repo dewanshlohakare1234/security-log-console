@@ -7,7 +7,7 @@ This is a small local tool that reads application authentication logs and highli
 1. Open a terminal in the project folder.
 2. Create a virtual environment: `py -m venv venv`
 3. Activate it: `venv\Scripts\activate`
-4. Install the packages: `pip install streamlit pandas pytest`
+4. Install the packages: pip install -r requirements.txt
 5. Run the app: `streamlit run app.py`
 6. Open `http://localhost:8501` in the browser and upload `data/sample_logs.csv`.
 
