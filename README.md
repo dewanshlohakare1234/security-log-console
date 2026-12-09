@@ -54,6 +54,7 @@ Ananya's case is a likely false positive. She may have mistyped her password thr
 - Thresholds are read from `config.py` when the app starts. Changing them requires a restart.
 - Rule 1 raises only one alert per user, so a second separate attack by the same user on the same day may be hidden.
 - Uploads over 5 MB are rejected; tested with a 5+ MB synthetic file.
+- Only CSV files are supported. JSON input is not implemented.
 
 ## Testing
 Run `pytest -v` from the project folder. The tests load `data/sample_logs.csv` and check that:

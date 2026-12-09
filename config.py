@@ -1,5 +1,5 @@
 MAX_UPLOAD_MB = 5
-ALLOWED_EXTENSIONS = [".csv", ".json"]
+ALLOWED_EXTENSIONS = [".csv"]
 REQUIRED_COLUMNS = ["timestamp", "user_id", "source_ip", "outcome"]
 ALLOWED_OUTCOMES = ["success", "failure"]
 
