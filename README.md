@@ -4,12 +4,13 @@
 This is a small local tool that reads application authentication logs and highlights suspicious activity, so an administrator can tell ordinary login failures apart from patterns that need investigation. It accepts CSV log files, applies three detection rules, and shows the alerts in a Streamlit web console. All sample data is synthetic.
 
 ## Setup
-1. Open a terminal in the project folder.
-2. Create a virtual environment: `py -m venv venv`
-3. Activate it: `venv\Scripts\activate`
-4. Install the packages: pip install -r requirements.txt
-5. Run the app: `streamlit run app.py`
-6. Open `http://localhost:8501` in the browser and upload `data/sample_logs.csv`.
+1. Clone the repository: git clone https://github.com/dewanshlohakare1234/security-log-console.git
+2. Open a terminal in the project folder: cd security-log-console
+3. Create a virtual environment: py -m venv venv
+4. Activate it: venv\Scripts\activate
+5. Install the packages: pip install -r requirements.txt
+6. Run the app: streamlit run app.py
+7. Open http://localhost:8501 in the browser and upload data/sample_logs.csv
 
 ## Log format
 The log file must be a CSV with these four columns:
