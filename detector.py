@@ -2,6 +2,8 @@
 
 import pandas as pd
 from config import (
+    HIGH_FAILURE_COUNT,
+    MEDIUM_SUCCESS_FAILURE_COUNT,
     FAILED_LOGIN_THRESHOLD,
     FAILED_LOGIN_WINDOW_MINUTES,
     SPRAY_ACCOUNT_THRESHOLD,
@@ -91,5 +93,22 @@ def success_after_failures(df):
                     "count": len(prior_failures),
                     "evidence": prior_failures,
                 })
+
+    return alerts
+
+def add_severity(alerts):
+    """Set a 'severity' field (Low, Medium or High) on each alert."""
+    for alert in alerts:
+        rule = alert["rule"]
+        count = alert["count"]
+
+        if rule == "Spraying (multi-account single source)":
+            alert["severity"] = "High"
+        elif rule == "Repeated failed logins":
+            alert["severity"] = "High" if count >= HIGH_FAILURE_COUNT else "Medium"
+        elif rule == "Success after failures":
+            alert["severity"] = "Medium" if count >= MEDIUM_SUCCESS_FAILURE_COUNT else "Low"
+        else:
+            alert["severity"] = "Low"
 
     return alerts

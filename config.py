@@ -18,3 +18,6 @@ SPRAY_WINDOW_MINUTES = 10
 SUCCESS_AFTER_FAILURES_MIN = 3
 # ...within this many minutes before the success.
 SUCCESS_AFTER_FAILURES_WINDOW_MINUTES = 10
+# Severity levels: failure counts that raise an alert's severity.
+HIGH_FAILURE_COUNT = 10
+MEDIUM_SUCCESS_FAILURE_COUNT = 5
